@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu programa · Agustín Valenzuela PF</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--g:var(--green);--card:var(--bg2);--grey:var(--dim)}
+section{padding:0}
+body.conapp{padding-bottom:84px}
+.dg svg text{font-family:Inter,system-ui,sans-serif}
+.estado{min-height:80svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px}
+.estado p{color:var(--dim);max-width:420px;margin:10px auto 0}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--green);margin:0 auto 16px;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+/* índice */
+.toc{position:sticky;top:0;z-index:40;background:rgba(10,12,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:62px 16px 10px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:13px;font-weight:700;text-decoration:none;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.toc a.on{color:#06120a;background:var(--green);border-color:var(--green)}
+/* bloques con foto */
+.pf{min-height:78svh;display:flex;align-items:flex-end;padding:120px 0 44px;background-size:cover}
+.pf .lab{color:var(--green)}
+.pf h1{font-size:clamp(44px,11vw,88px)}
+.pf h1 em,.sec h2 em{font-style:normal;color:var(--green)}
+.pf .sub{font-size:18px;max-width:560px;margin-top:14px;color:#e6ebe8}
+/* bloques de texto */
+.sec{padding:52px 0;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.sec .wrap{max-width:780px}
+.lab{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.sec h2{font-size:clamp(32px,8vw,48px)}
+.sec p{margin-top:14px}
+.sec ul{margin:14px 0 0 20px}
+.sec li{margin:8px 0}
+.sec li::marker{color:var(--green)}
+.g{color:var(--green)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:14px}
+.card h3{font-family:Inter,sans-serif;text-transform:none;font-size:19px;font-weight:800;letter-spacing:0;margin-bottom:6px}
+.card h3 span{color:var(--green);margin-right:8px}
+.card p{color:#d6dbd8;margin-top:6px}
+.box{border-left:4px solid var(--green);padding:4px 0 4px 18px;margin-top:22px}
+.box p{font-size:20px;font-weight:700;margin:0}
+.src{margin-top:22px;font-size:13px;color:var(--dim);line-height:1.45}
+.note{font-size:14px;color:var(--dim);margin-top:6px}
+.eq{font-family:Anton,sans-serif;font-size:clamp(30px,8vw,44px);line-height:1.1;margin:10px 0}
+.day{font-family:Anton,sans-serif;font-size:30px;text-transform:uppercase;margin:22px 0 4px}
+.day span{color:var(--green)}
+/* tablas: se desplazan de costado en el celu */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px -20px 0;padding:0 20px}
+.sec table{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:15px}
+.sec table.ej{table-layout:auto!important;min-width:520px}
+.sec th{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--dim);text-align:left;padding:4px 10px}
+.sec td{background:var(--bg2);padding:10px;line-height:1.25;vertical-align:middle}
+.sec td:first-child{border-radius:10px 0 0 10px}
+.sec td:last-child{border-radius:0 10px 10px 0}
+.sec td[rowspan]{border-radius:10px}
+.ej td small{display:block;font-size:13px;color:var(--dim);font-weight:500;margin-top:3px}
+.ej td:not(:first-child){text-align:center;white-space:nowrap}
+.ej tbody td:first-child{font-weight:700;position:sticky;left:0;z-index:1}
+.ej th:first-child{position:sticky;left:0;background:var(--bg)}
+.desliz{font-size:12px;color:var(--dim);margin-top:6px}
+@media(min-width:700px){.desliz{display:none}}
+/* dibujos */
+.glg{display:grid;gap:12px;margin-top:16px}
+@media(min-width:700px){.glg{grid-template-columns:1fr 1fr}}
+.gl{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:14px;align-items:center}
+.gi{width:96px;height:96px;flex:none}
+.gi svg{width:96px;height:96px}
+.gl b{display:block;font-size:16px;margin-bottom:2px}
+.gl span{font-size:14px;line-height:1.35;color:var(--dim)}
+.dg{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:16px}
+.dg svg{width:100%;height:auto;display:block}
+/* animación suave de los dibujos al aparecer */
+@media(prefers-reduced-motion:no-preference){
+ .gi svg path:not([stroke-dasharray]),.dg svg path:not([stroke-dasharray]){stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.2s ease}
+ .vis .gi svg path,.vis .dg svg path:not([stroke-dasharray]){stroke-dashoffset:0}
+}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.appbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none}
+.appbar.on{display:flex}
+.appbar .btn{width:100%;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+@media(min-width:760px){.appbar{left:auto;right:20px;width:300px}}
+@media print{.toc,.appbar,.top{display:none!important}.pf{min-height:0;break-inside:avoid}.sec{break-inside:avoid}}
+</style></head><body>
+<header class="top"><a class="logo" href="./">AGUSVALEN<span>.PF</span></a><a class="btn btn-ghost" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Tengo%20una%20consulta%20con%20mi%20programa" target="_blank" rel="noopener">Consultas</a></header>
+<main id="app"><div class="estado"><div><div class="spin"></div><h3>Cargando tu programa</h3><p>Un segundo…</p></div></div></main>
+<div class="appbar" id="appbar"><a class="btn btn-main" id="appbtn" href="#" target="_blank" rel="noopener">Abrir mi app y anotar la sesión</a></div>
+<script>
+(function(){
+  var API='https://zcigxtrevgnwrehgdmua.supabase.co/functions/v1';
+  var app=document.getElementById('app');
+  var code=(location.hash.match(/c=([A-Za-z0-9_-]{20,40})/)||[])[1]||'';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function error(t){
+    app.innerHTML='<div class="estado"><div><h3>No pudimos abrir tu programa</h3><p>'+esc(t)+'</p><div class="cta" style="justify-content:center"><a class="btn btn-main" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20No%20puedo%20abrir%20mi%20programa" target="_blank" rel="noopener">Escribime por WhatsApp</a></div></div></div>';
+  }
+  // El contenido viene pensado para hojas de 1080 px: se adaptan los estilos al celu
+  function adaptar(h){
+    h=h.replace(/style="([^"]*)"/g,function(m,s){
+      var keep=s.split(';').filter(function(d){return /^\s*(width|white-space)\s*:/.test(d);}).join(';');
+      return keep?'style="'+keep+'"':'';
+    });
+    return h.replace(/<table([\s\S]*?)<\/table>/g,function(t){return '<div class="tw">'+t+'</div>'+(/^<table[^>]*class="ej"/.test(t)?'<div class="desliz">Deslizá la tabla de costado →</div>':'');});
+  }
+  function tituloDe(s){
+    var m=s.html.match(/<div class="lab">([\s\S]*?)<\/div>/);var t=m?m[1].replace(/<[^>]+>/g,'').trim():'';
+    return t;
+  }
+  function render(d){
+    document.title=d.titulo+' · agusvalen.pf';
+    var out='',toc='',n=0;
+    d.secciones.forEach(function(s,i){
+      if(s.tipo==='foto'){
+        out+='<section class="photo pf" style="background-image:url(programas/img/'+encodeURIComponent(s.img)+');background-position:'+esc(s.pos||'center')+'"><div class="wrap">'+
+          (s.lab?'<div class="lab">'+s.lab+'</div>':'')+'<h1>'+s.h+'</h1>'+(s.sub?'<div class="sub">'+s.sub+'</div>':'')+
+          (i===0&&d.nombre?'<p class="sub" style="color:var(--green);font-weight:700">Hola, '+esc(String(d.nombre).split(' ')[0])+'. Este link es solo tuyo: guardalo.</p>':'')+
+          '</div></section>';
+      }else{
+        n++;var t=tituloDe(s),id='s'+n;
+        if(t)toc+='<a href="#'+id+'">'+esc(t)+'</a>';
+        out+='<section class="sec" id="'+id+'"><div class="wrap">'+adaptar(s.html)+'</div></section>';
+      }
+    });
+    out+='<section class="sec"><div class="wrap"><div class="lab">Dudas</div><h2>¿Algo no se entiende?</h2><p>Escribime por WhatsApp y te mando un video del ejercicio o te lo explico.</p><div class="cta">'+
+      (d.app?'<a class="btn btn-main" href="'+esc(d.app)+'" target="_blank" rel="noopener">Abrir mi app</a>':'')+
+      '<a class="btn btn-ghost" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Tengo%20una%20consulta%20con%20mi%20programa" target="_blank" rel="noopener">WhatsApp</a></div></div></section>';
+    app.innerHTML=(toc?'<nav class="toc" aria-label="Partes del programa">'+toc+'</nav>':'')+out;
+    if(d.app){var b=document.getElementById('appbar');document.body.classList.add('conapp');document.getElementById('appbtn').href=d.app;b.classList.add('on');}
+    // marca la parte que estás leyendo y anima los dibujos
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');
+        var a=document.querySelector('.toc a[href="#'+e.target.id+'"]');if(a){document.querySelectorAll('.toc a.on').forEach(function(x){x.classList.remove('on');});a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'center'});}}});},{rootMargin:'-30% 0px -50% 0px'});
+      document.querySelectorAll('.sec').forEach(function(s){io.observe(s);});
+    }else document.querySelectorAll('.sec').forEach(function(s){s.classList.add('vis');});
+  }
+  if(!code){error('El link está incompleto. Abrilo desde el botón del mail que te llegó.');return;}
+  try{localStorage.setItem('programa_c',code);}catch(x){}
+  fetch(API+'/programa-ver?c='+encodeURIComponent(code)).then(function(r){return r.json();})
+    .then(function(j){if(j.error)throw new Error(j.error);render(j);})
+    .catch(function(e){error(e&&e.message&&e.message!=='Failed to fetch'?e.message:'No se pudo conectar. Revisá tu internet y probá de nuevo.');});
+})();
+</script>
+</body></html>

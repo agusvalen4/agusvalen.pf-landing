@@ -119,7 +119,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 .float .btn{width:100%;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 @media(max-width:700px){.float.on{display:block}.top .btn{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mini{display:block;text-align:center;font-size:14px;color:var(--dim);margin-top:12px}
 </style>
+<link rel="stylesheet" href="assets/compra.css">
 </head>
 <body>
 
@@ -209,7 +211,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
           <li>Retest para ver si mejoraste</li>
           <li>Sin permanencia: cancelás cuando quieras</li>
         </ul>
-        <a class="btn btn-main" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+        <a class="btn btn-main" href="#" data-comprar="PLAN" data-titulo="Plan online" data-precio="$30.000 por mes · sin permanencia">Empezar ahora</a>
+        <a class="mini" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">¿Dudas? Escribime por WhatsApp</a>
       </div>
       <div class="plan">
         <h3>Presencial en Banfield</h3>
@@ -232,10 +235,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
           <li>Test de salto al inicio y al final</li>
           <li>Para jugadores de 13 a 19 años</li>
         </ul>
-        <a class="btn btn-ghost" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20programa%20de%20salto%20%28SALTO%29" target="_blank" rel="noopener">Quiero el programa</a>
+        <a class="btn btn-ghost" href="programas.html#salto">Ver el programa</a>
       </div>
     </div>
-    <p class="note">También tengo programas de fuerza general (principiante, intermedio y avanzado). Preguntame por WhatsApp.</p>
+    <p class="note">También hay programas de <b>pretemporada</b> y de <b>fuerza</b> en 3 niveles (inicial, intermedio y avanzado), cada uno por separado. <a href="programas.html">Ver todos los programas</a>.</p>
   </div>
 </section>
 
@@ -291,7 +294,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <h2>¿Arrancamos?</h2>
     <p class="lead" style="color:#e2e6e4">Escribime por WhatsApp y en menos de 24 horas hablamos de tu caso.</p>
-    <div class="btns"><a class="btn btn-main" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">Escribime por WhatsApp</a></div>
+    <div class="btns"><a class="btn btn-main" href="#" data-comprar="PLAN" data-titulo="Plan online" data-precio="$30.000 por mes · sin permanencia">Empezar ahora</a>
+        <a class="mini" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">¿Dudas? Escribime por WhatsApp</a></div>
   </div>
 </section>
 
@@ -302,7 +306,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </footer>
 
-<div class="float" id="float"><a class="btn btn-main" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">Escribime por WhatsApp</a></div>
+<div class="float" id="float"><a class="btn btn-main" href="#" data-comprar="PLAN" data-titulo="Plan online" data-precio="$30.000 por mes · sin permanencia">Empezar ahora</a>
+        <a class="mini" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">¿Dudas? Escribime por WhatsApp</a></div>
 
 <script>
 // Botón fijo en celular: aparece después del inicio y se esconde en el cierre
@@ -312,5 +317,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   window.addEventListener('scroll',u,{passive:true});u();
 })();
 </script>
+<script src="assets/compra.js"></script>
 </body>
 </html>

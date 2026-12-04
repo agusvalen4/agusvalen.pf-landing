@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenido al plan online · agusvalen.pf</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+section{padding:0}
+.hd{padding:110px 0 10px}
+.hd h2 em{font-style:normal;color:var(--green)}
+form{max-width:640px;margin:0 auto;padding:10px 20px 80px}
+fieldset{border:0;border-top:1px solid var(--line);padding:26px 0 6px}
+legend{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--green);padding-right:10px}
+label{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
+label small{display:block;font-weight:500;color:var(--dim);font-size:13px;margin-top:2px}
+input,textarea,select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#0d100f;color:var(--text);padding:10px 14px;font:inherit}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--green);border-color:transparent}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{margin:0;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;min-height:44px}
+.ops input{width:18px;min-height:18px;accent-color:var(--green)}
+.ops label:has(input:checked){border-color:var(--green);background:rgba(54,182,93,.12)}
+.dos{display:grid;gap:0 12px}
+@media(min-width:560px){.dos{grid-template-columns:1fr 1fr}}
+.menor{display:none}.menor.on{display:block}
+.btn{width:100%;margin-top:26px}
+.err{color:#ff8a75;font-size:14px;margin-top:10px;min-height:1em}
+.fine{color:var(--dim);font-size:13px;margin-top:10px}
+.fin{text-align:center;padding:40px 0}
+.fin .btn{max-width:420px}
+</style></head><body>
+<header class="top"><a class="logo" href="./">AGUSVALEN<span>.PF</span></a></header>
+<main>
+<section class="hd"><div class="wrap" style="max-width:680px">
+  <span class="kicker">Plan online · Paso 1</span>
+  <h2>¡Bienvenido! <em>Contame de vos.</em></h2>
+  <p class="lead" id="intro">Con esto armo tu plan. Son 10 minutos. Cuando lo mandes te llega por mail la guía de bienvenida y el acceso a tu app.</p>
+</div></section>
+<form id="f" novalidate>
+<fieldset><legend>Vos</legend>
+  <label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" autocomplete="name" required>
+  <div class="dos">
+    <div><label for="edad">Edad</label><input id="edad" name="edad" type="number" inputmode="numeric" min="10" max="90" required></div>
+    <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="11 1234-5678" required></div>
+  </div>
+  <label for="email">Mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+</fieldset>
+<fieldset><legend>Tu deporte</legend>
+  <label for="deporte">Deporte y puesto</label><input id="deporte" name="deporte" placeholder="Ej: básquet, base" required>
+  <label>Nivel</label>
+  <div class="ops"><label><input type="radio" name="nivel" value="Recreativo">Recreativo</label><label><input type="radio" name="nivel" value="Competitivo amateur">Competitivo amateur</label><label><input type="radio" name="nivel" value="Federado">Federado</label><label><input type="radio" name="nivel" value="Profesional">Profesional</label></div>
+  <label for="club">Club o equipo <small>Si tenés</small></label><input id="club" name="club">
+  <label for="temporada">¿Cuándo empieza o sigue tu temporada? <small>Fechas de partidos o torneos importantes</small></label><textarea id="temporada" name="temporada"></textarea>
+  <label for="practicas">¿Cuántas prácticas por semana tenés con tu club y qué días?</label><input id="practicas" name="practicas" placeholder="Ej: 3, lunes, miércoles y viernes">
+</fieldset>
+<fieldset><legend>Tu tiempo y tu lugar</legend>
+  <label for="disponible">¿Qué días y cuánto tiempo tenés para el plan? <small>Días de la semana y minutos</small></label><input id="disponible" name="disponible" placeholder="Ej: martes y jueves, 60 min" required>
+  <label>¿Dónde entrenás?</label>
+  <div class="ops"><label><input type="radio" name="lugar" value="Gimnasio completo">Gimnasio completo</label><label><input type="radio" name="lugar" value="Gimnasio básico">Gimnasio básico</label><label><input type="radio" name="lugar" value="Casa">Casa</label><label><input type="radio" name="lugar" value="Plaza">Plaza</label></div>
+  <label for="elementos">¿Qué elementos tenés?</label><input id="elementos" name="elementos" placeholder="Ej: mancuernas hasta 20 kg, banda elástica">
+  <label>¿Entrenaste fuerza antes?</label>
+  <div class="ops"><label><input type="radio" name="experiencia" value="Nunca">Nunca</label><label><input type="radio" name="experiencia" value="Menos de 6 meses">Menos de 6 meses</label><label><input type="radio" name="experiencia" value="6 meses a 2 años">6 meses a 2 años</label><label><input type="radio" name="experiencia" value="Más de 2 años">Más de 2 años</label></div>
+</fieldset>
+<fieldset><legend>Tu salud</legend>
+  <label for="lesiones">Lesiones de los últimos 2 años <small>Qué, cuándo y si ya estás de alta</small></label><textarea id="lesiones" name="lesiones"></textarea>
+  <label for="dolor">¿Te duele algo hoy? <small>Dónde y desde cuándo</small></label><textarea id="dolor" name="dolor"></textarea>
+  <label for="salud">¿Alguna condición de salud o medicación que deba saber?</label><textarea id="salud" name="salud"></textarea>
+</fieldset>
+<fieldset><legend>Tu objetivo</legend>
+  <label>¿Qué querés lograr en los próximos 3 meses? <small>Podés marcar más de uno</small></label>
+  <div class="ops" id="obj"><label><input type="checkbox" value="Saltar más">Saltar más</label><label><input type="checkbox" value="Ser más rápido">Ser más rápido</label><label><input type="checkbox" value="Aguantar más">Aguantar más</label><label><input type="checkbox" value="No lesionarme">No lesionarme</label><label><input type="checkbox" value="Volver de una lesión">Volver de una lesión</label></div>
+  <label for="objetivo_otro">Otro o contame más</label><input id="objetivo_otro" name="objetivo_otro">
+  <label for="mas">¿Algo más que quieras contarme?</label><textarea id="mas" name="mas"></textarea>
+</fieldset>
+<fieldset class="menor" id="menor"><legend>Adulto responsable</legend>
+  <p class="fine" style="font-size:14px">Como sos menor de 18, necesito los datos de un adulto que esté al tanto.</p>
+  <label for="adulto_nombre">Nombre del adulto</label><input id="adulto_nombre" name="adulto_nombre">
+  <label for="adulto_whatsapp">WhatsApp del adulto</label><input id="adulto_whatsapp" name="adulto_whatsapp" type="tel" inputmode="tel">
+  <div class="ops" style="margin-top:12px"><label><input type="checkbox" id="adulto_ok">El adulto está de acuerdo con que haga el plan</label></div>
+</fieldset>
+<button class="btn btn-main" type="submit" id="b">Enviar y arrancar</button>
+<div class="err" id="err" role="alert"></div>
+<p class="fine">Tus respuestas me llegan solo a mí y las uso para armar tu plan.</p>
+</form>
+</main>
+<script>
+(function(){
+  var API='https://zcigxtrevgnwrehgdmua.supabase.co/functions/v1';
+  var f=document.getElementById('f'),q=new URLSearchParams(location.search);
+  var pre=q.get('preapproval_id')||'';
+  try{var u=JSON.parse(localStorage.getItem('ultima_compra')||'null');if(u&&u.email)f.email.value=u.email;}catch(x){}
+  f.edad.addEventListener('input',function(){document.getElementById('menor').classList.toggle('on',+f.edad.value>0&&+f.edad.value<18);});
+  function radio(n){var r=f.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
+  f.onsubmit=function(e){
+    e.preventDefault();var err=document.getElementById('err'),b=document.getElementById('b');err.textContent='';
+    var obj=[].map.call(document.querySelectorAll('#obj input:checked'),function(i){return i.value;});
+    if(f.objetivo_otro.value.trim())obj.push(f.objetivo_otro.value.trim());
+    var d={nombre:f.nombre.value.trim(),edad:f.edad.value,whatsapp:f.whatsapp.value.trim(),email:f.email.value.trim(),
+      deporte:f.deporte.value.trim(),nivel:radio('nivel'),club:f.club.value.trim(),temporada:f.temporada.value.trim(),practicas:f.practicas.value.trim(),
+      disponible:f.disponible.value.trim(),lugar:radio('lugar'),elementos:f.elementos.value.trim(),experiencia:radio('experiencia'),
+      lesiones:f.lesiones.value.trim(),dolor:f.dolor.value.trim(),salud:f.salud.value.trim(),objetivo:obj.join(', '),mas:f.mas.value.trim()};
+    var falta=!d.nombre?'Poné tu nombre.':!d.edad?'Poné tu edad.':!d.whatsapp?'Poné tu WhatsApp.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)?'Revisá el mail.':!d.deporte?'Contame tu deporte.':!d.disponible?'Contame qué días tenés.':'';
+    if(!falta&&+d.edad<18){
+      d.adulto_nombre=f.adulto_nombre.value.trim();d.adulto_whatsapp=f.adulto_whatsapp.value.trim();d.adulto_conformidad=document.getElementById('adulto_ok').checked?'Sí':'No';
+      if(!d.adulto_nombre||!d.adulto_whatsapp||d.adulto_conformidad!=='Sí')falta='Completá los datos del adulto responsable.';
+    }
+    if(falta){err.textContent=falta;return;}
+    b.disabled=true;b.textContent='Enviando…';
+    fetch(API+'/plan-inicio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({datos:d,preapproval_id:pre})})
+      .then(function(r){return r.json();}).then(function(j){
+        if(!j.ok)throw new Error(j.error||'Error');
+        f.innerHTML='<div class="fin"><h2>¡Recibido!</h2><p class="lead" style="margin:10px auto 0">Te mandé un mail con la guía de bienvenida y tu app. Ahora escribime por WhatsApp "Arranqué el plan" y coordinamos los tests.</p>'+
+          (j.programa?'<a class="btn btn-main" href="'+j.programa+'">Ver la guía de bienvenida</a>':'')+
+          '<a class="btn btn-ghost" href="https://wa.me/5491153289022?text='+encodeURIComponent('Arranqué el plan. Soy '+d.nombre)+'" target="_blank" rel="noopener">Escribirle a Agus</a></div>';
+        scrollTo(0,0);
+      }).catch(function(x){err.textContent=(x&&x.message&&x.message!=='Failed to fetch')?x.message:'No se pudo enviar. Probá de nuevo o escribime por WhatsApp.';b.disabled=false;b.textContent='Enviar y arrancar';});
+  };
+})();
+</script>
+</body></html>

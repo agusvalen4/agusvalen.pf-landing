@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gracias por tu compra · agusvalen.pf</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+section{padding:0}
+.estado{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 40px}
+.estado .in{max-width:460px}
+.estado h2{font-size:clamp(34px,9vw,52px)}
+.estado h2 em{font-style:normal;color:var(--green)}
+.estado p{color:var(--dim);margin-top:10px}
+.estado .btn{width:100%;margin-top:14px}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--green);margin:0 auto 18px;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--green);margin:0 auto 18px;position:relative}
+.ok::after{content:"";position:absolute;left:21px;top:18px;width:22px;height:12px;border-left:5px solid #06120a;border-bottom:5px solid #06120a;transform:rotate(-45deg)}
+</style></head><body>
+<header class="top"><a class="logo" href="./">AGUSVALEN<span>.PF</span></a></header>
+<main><section class="estado"><div class="in" id="box"><div class="spin"></div><h2>Confirmando <em>tu pago</em></h2><p>Mercado Pago nos está avisando. Puede tardar unos segundos.</p></div></section></main>
+<script>
+(function(){
+  var API='https://zcigxtrevgnwrehgdmua.supabase.co/functions/v1';
+  var WA='https://wa.me/5491153289022?text=';
+  var q=new URLSearchParams(location.search),v=q.get('v')||'',pid=q.get('payment_id')||q.get('collection_id')||'';
+  var st=q.get('status')||q.get('collection_status')||'';
+  var box=document.getElementById('box'),n=0;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function wa(t){return '<a class="btn btn-ghost" href="'+WA+encodeURIComponent(t)+'" target="_blank" rel="noopener">Escribime por WhatsApp</a>';}
+  function listo(j){
+    box.innerHTML='<div class="ok"></div><h2>¡Listo! <em>Ya es tuyo.</em></h2><p>'+esc(j.titulo||'Tu programa')+'. También te mandé los links a <b>'+esc(j.email||'tu mail')+'</b> (fijate en spam o promociones).</p>'+
+      (j.programa?'<a class="btn btn-main" href="'+esc(j.programa)+'">Ver mi programa</a>':'')+
+      (j.app?'<a class="btn btn-ghost" href="'+esc(j.app)+'" target="_blank" rel="noopener">Abrir mi app de entrenamiento</a>':'')+
+      '<p style="font-size:14px">Guardá estos links: son solo tuyos.</p>';
+  }
+  function espera(j){
+    box.innerHTML='<div class="ok" style="background:#d9a23b"></div><h2>Pago <em>en proceso</em></h2><p>Mercado Pago todavía no lo acreditó (pasa con algunos medios de pago). Cuando se acredite te llega el acceso a <b>'+esc(j&&j.email||'tu mail')+'</b>. No hace falta que hagas nada más.</p>'+wa('Hola Agus! Pagué un programa y quedó en proceso');
+  }
+  function fallo(){
+    box.innerHTML='<h2>El pago <em>no se completó</em></h2><p>No se te cobró nada. Podés probar otra vez con otro medio de pago.</p><a class="btn btn-main" href="programas.html">Volver a los programas</a>'+wa('Hola Agus! Quise comprar un programa y no se completó el pago');
+  }
+  if(q.get('e')==='1'||st==='rejected'||st==='null'){fallo();return;}
+  if(!/^[0-9a-f-]{36}$/.test(v)){
+    try{var u=JSON.parse(localStorage.getItem('ultima_compra')||'null');if(u&&u.v){v=u.v;}}catch(x){}
+    if(!v){box.innerHTML='<h2>No encontramos <em>tu compra</em></h2><p>Si pagaste, te llega el acceso por mail en unos minutos.</p>'+wa('Hola Agus! Compré un programa y no me llegó el acceso');return;}
+  }
+  function consultar(){
+    n++;
+    fetch(API+'/ventas-estado?v='+encodeURIComponent(v)+(pid&&n===1?'&payment_id='+encodeURIComponent(pid):''))
+      .then(function(r){return r.json();}).then(function(j){
+        if(j.pagado)listo(j);
+        else if(n<8)setTimeout(consultar,n<3?2500:5000);
+        else espera(j);
+      }).catch(function(){if(n<8)setTimeout(consultar,4000);else espera(null);});
+  }
+  if(st==='pending'||st==='in_process'){consultar();setTimeout(function(){if(!box.querySelector('.ok'))espera(null);},45000);}
+  else consultar();
+})();
+</script>
+</body></html>
