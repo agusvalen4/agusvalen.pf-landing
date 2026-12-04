@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programas · Agustín Valenzuela PF</title>
+<meta name="description" content="Programas de entrenamiento online: salto, pretemporada y fuerza en 3 niveles. Pagás con Mercado Pago y te llega el acceso al instante.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/compra.css">
+<style>
+.progs{display:grid;gap:18px;margin-top:30px}
+@media(min-width:760px){.progs{grid-template-columns:1fr 1fr}}
+.prog{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pimg{aspect-ratio:16/10;background-size:cover;position:relative}
+.pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,11,0) 45%,rgba(10,12,11,.9))}
+.pimg span{position:absolute;left:18px;bottom:14px;z-index:1;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#06120a;padding:5px 10px;border-radius:6px}
+.pbody{padding:22px;display:flex;flex-direction:column;flex:1}
+.quien{color:var(--dim)}
+.prog ul{list-style:none;margin:14px 0 18px;flex:1}
+.prog li{padding:6px 0 6px 26px;position:relative;color:#d6dbd8;border-bottom:1px solid var(--line);font-size:15px}
+.prog li:last-child{border:0}
+.prog li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pfoot .btn{flex:1;min-width:150px}
+.como{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px}
+.como div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.como b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:var(--green);display:block}
+.head{padding:110px 0 20px}
+</style></head><body>
+<header class="top"><a class="logo" href="./">AGUSVALEN<span>.PF</span></a><a class="btn btn-main" href="./#planes">Plan online</a></header>
+<main>
+<section class="head"><div class="wrap">
+  <span class="kicker">Programas online</span>
+  <h2>Elegí tu programa</h2>
+  <p class="lead">Pagás con Mercado Pago y al instante te llega por mail el acceso a tu programa y a mi app, donde ves cada sesión y anotás lo que hiciste.</p>
+  <div class="progs">
+<article class="prog" id="salto">
+  <div class="pimg" style="background-image:url(programas/img/salto_portada.jpg);background-position:50% 25%"><span>8 semanas · 2 días por semana</span></div>
+  <div class="pbody"><h3>Programa de salto</h3><p class="quien">Para jugadores y jugadoras de 13 a 19 años que quieren saltar más sin lesionarse.</p><ul><li>Test de salto al inicio y al final (CMJ con el celular y alcance con carrera)</li><li>Técnica de caída con esquemas</li><li>Fuerza, pliometría y saltos de cancha, semana por semana</li><li>Compatible con tus prácticas y partidos</li><li>Tu plan cargado en mi app para anotar cada sesión</li></ul>
+  <div class="pfoot"><div class="price">$20.000 <small>pago único</small></div>
+  <a class="btn btn-main" href="#" data-comprar="SALTO" data-titulo="Programa de salto" data-precio="$20.000 · pago único">Comprar</a></div></div>
+</article>
+<article class="prog" id="pretemporada">
+  <div class="pimg" style="background-image:url(programas/img/prete_portada.jpg);background-position:62% 40%"><span>6 semanas · 3 días por semana</span></div>
+  <div class="pbody"><h3>Pretemporada</h3><p class="quien">Para el que vuelve a su club en marzo (básquet, fútbol, vóley, hockey, rugby, tenis…) y quiere llegar un paso adelante.</p><ul><li>Tests de la semana 1 y 6: salto, 10 m, 505 y 30-15</li><li>Fuerza, velocidad, saltos y cambio de dirección</li><li>Pasadas calculadas con tu resultado del 30-15</li><li>Sesión por sesión: Día A, B y C</li><li>Tu plan cargado en mi app para anotar cada sesión</li></ul>
+  <div class="pfoot"><div class="price">$20.000 <small>pago único</small></div>
+  <a class="btn btn-main" href="#" data-comprar="PRETE6" data-titulo="Pretemporada" data-precio="$20.000 · pago único">Comprar</a></div></div>
+</article>
+<article class="prog" id="fuerza1">
+  <div class="pimg" style="background-image:url(programas/img/fuerza_n1.jpg);background-position:50% 25%"><span>8 semanas · 2 días por semana</span></div>
+  <div class="pbody"><h3>Fuerza · Nivel 1 Inicial</h3><p class="quien">Nunca entrenaste fuerza o hace menos de 6 meses. Primero la técnica, después el peso.</p><ul><li>Cuerpo completo, 2 días</li><li>Dibujos de cómo se hace cada ejercicio</li><li>Descarga en la semana 4 y 8, con retest</li><li>Tu plan cargado en mi app</li></ul>
+  <div class="pfoot"><div class="price">$20.000 <small>pago único</small></div>
+  <a class="btn btn-main" href="#" data-comprar="FUERZA1" data-titulo="Fuerza · Nivel 1 Inicial" data-precio="$20.000 · pago único">Comprar</a></div></div>
+</article>
+<article class="prog" id="fuerza2">
+  <div class="pimg" style="background-image:url(programas/img/fuerza_n2.jpg);background-position:88% 50%"><span>8 semanas · 3 días por semana</span></div>
+  <div class="pbody"><h3>Fuerza · Nivel 2 Intermedio</h3><p class="quien">Entrenás fuerza hace entre 6 meses y 2 años y dominás los básicos.</p><ul><li>Piernas y empuje, cadera y tirón, rápido y unilateral</li><li>Saltos desde cajón y con carga</li><li>Descarga en la semana 4 y 8, con retest</li><li>Tu plan cargado en mi app</li></ul>
+  <div class="pfoot"><div class="price">$20.000 <small>pago único</small></div>
+  <a class="btn btn-main" href="#" data-comprar="FUERZA2" data-titulo="Fuerza · Nivel 2 Intermedio" data-precio="$20.000 · pago único">Comprar</a></div></div>
+</article>
+<article class="prog" id="fuerza3">
+  <div class="pimg" style="background-image:url(programas/img/fuerza_n3.jpg);background-position:50% 30%"><span>8 semanas · 3 días por semana</span></div>
+  <div class="pbody"><h3>Fuerza · Nivel 3 Avanzado</h3><p class="quien">Más de 2 años entrenando fuerza y técnica firme con barra.</p><ul><li>Cargadas, contrastes y saltos con carga</li><li>Fuerza que se nota en la cancha</li><li>Descarga en la semana 4 y 8, con retest</li><li>Tu plan cargado en mi app</li></ul>
+  <div class="pfoot"><div class="price">$20.000 <small>pago único</small></div>
+  <a class="btn btn-main" href="#" data-comprar="FUERZA3" data-titulo="Fuerza · Nivel 3 Avanzado" data-precio="$20.000 · pago único">Comprar</a></div></div>
+</article>
+  </div>
+  <div class="como">
+    <div><b>1</b>Elegís el programa y pagás con Mercado Pago.</div>
+    <div><b>2</b>Te llega un mail con tu programa: explicaciones, tests y dibujos de cada ejercicio.</div>
+    <div><b>3</b>Entrás a la app con tu link, ves la sesión del día y anotás cómo te fue.</div>
+  </div>
+  <p class="note">¿Querés un plan hecho para vos, que ajusto cada semana? Mirá el <a href="./#planes">plan online</a>. ¿Dudas? <a href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Tengo%20una%20duda%20con%20los%20programas" target="_blank" rel="noopener">Escribime por WhatsApp</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 agusvalen.pf · Banfield, Buenos Aires</span><a href="https://www.instagram.com/agusvalen.pf" target="_blank" rel="noopener">Instagram</a></div></footer>
+<script src="assets/compra.js"></script>
+</body></html>
