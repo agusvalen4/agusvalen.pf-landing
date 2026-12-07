@@ -215,12 +215,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <span class="kicker">Planes</span>
     <h2>Elegí cómo entrenar conmigo</h2>
-    <!-- PRECIOS confirmados por Agustín el 04/12/2026, vigentes hasta fin de 2026. -->
+    <!-- PRECIOS: estos valen hasta el 31/12/2026. Desde el 01/01/2027 assets/precios.js muestra programas $30.000 y plan $40.000. -->
     <div class="plans">
       <div class="plan main">
         <span class="badge">Recomendado</span>
         <h3>Plan online</h3>
-        <div class="price">$30.000 <small>/ mes</small></div>
+        <div class="price" data-sube="plan">$30.000 <small>/ mes</small></div>
         <ul>
           <li>Evaluación inicial</li>
           <li>Plan para tu deporte y tus días disponibles</li>
@@ -229,7 +229,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
           <li>Retest para ver si mejoraste</li>
           <li>Sin permanencia: cancelás cuando quieras</li>
         </ul>
-        <a class="btn btn-main" href="#" data-comprar="PLAN" data-titulo="Plan online" data-precio="$30.000 por mes · sin permanencia">Empezar ahora</a>
+        <a class="btn btn-main" href="#" data-comprar="PLAN" data-titulo="Plan online" data-sube="plan" data-precio="$30.000 por mes · sin permanencia">Empezar ahora</a>
         <a class="mini" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">¿Dudas? Escribime por WhatsApp</a>
       </div>
       <div class="plan">
@@ -245,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       </div>
       <div class="plan">
         <h3>Programa de salto</h3>
-        <div class="price">$20.000 <small>pago único</small></div>
+        <div class="price" data-sube="programa">$20.000 <small>pago único</small></div>
         <ul>
           <li>8 semanas, 2 días por semana</li>
           <li>Compatible con entrenamientos y partidos</li>
@@ -312,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <h2>¿Arrancamos?</h2>
     <p class="lead" style="color:#e2e6e4">Escribime por WhatsApp y en menos de 24 horas hablamos de tu caso.</p>
-    <div class="btns"><a class="btn btn-main" href="#" data-comprar="PLAN" data-titulo="Plan online" data-precio="$30.000 por mes · sin permanencia">Empezar ahora</a>
+    <div class="btns"><a class="btn btn-main" href="#" data-comprar="PLAN" data-titulo="Plan online" data-sube="plan" data-precio="$30.000 por mes · sin permanencia">Empezar ahora</a>
         <a class="mini" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">¿Dudas? Escribime por WhatsApp</a></div>
   </div>
 </section>
@@ -324,7 +324,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </footer>
 
-<div class="float" id="float"><a class="btn btn-main" href="#" data-comprar="PLAN" data-titulo="Plan online" data-precio="$30.000 por mes · sin permanencia">Empezar ahora</a>
+<div class="float" id="float"><a class="btn btn-main" href="#" data-comprar="PLAN" data-titulo="Plan online" data-sube="plan" data-precio="$30.000 por mes · sin permanencia">Empezar ahora</a>
         <a class="mini" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">¿Dudas? Escribime por WhatsApp</a></div>
 
 <script>
@@ -335,6 +335,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   window.addEventListener('scroll',u,{passive:true});u();
 })();
 </script>
+<script src="assets/precios.js"></script>
 <script src="assets/compra.js"></script>
 <script src="assets/fx.js"></script>
 </body>
