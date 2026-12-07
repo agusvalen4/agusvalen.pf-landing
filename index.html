@@ -122,19 +122,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 .mini{display:block;text-align:center;font-size:14px;color:var(--dim);margin-top:12px}
 </style>
 <link rel="stylesheet" href="assets/compra.css">
+<link rel="stylesheet" href="assets/fx.css">
+<meta name="theme-color" content="#0a0c0b">
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"></div>
 <header class="top">
   <a class="logo" href="#">AGUSVALEN<span>.PF</span></a>
-  <a class="btn btn-main" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">WhatsApp</a>
+  <div class="acts">
+    <a class="btn btn-in" href="https://agusvalen-app.netlify.app/">Ingresar</a>
+    <a class="btn btn-main" href="https://wa.me/5491153289022?text=Hola%20Agus%21%20Quiero%20info%20del%20plan%20online%20%28PLAN%29" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
 </header>
 
 <!-- HERO -->
 <section class="hero photo">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <span class="kicker">Preparador físico · básquet y deportistas</span>
-    <h1>Entrená con datos,<br><em>no a ojo</em></h1>
+    <h1><span class="ln"><span>Entrená con datos,</span></span><span class="ln"><span><em>no a ojo</em></span></span></h1>
     <p>Te evalúo, te armo el plan y lo ajusto cada semana según cómo llegás. Fuerza, salto y velocidad medidos, no adivinados.</p>
     <div class="chips"><span>📍 Banfield · Zona Sur</span><span>Online a todo el país</span></div>
     <div class="btns">
@@ -142,7 +149,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <a class="btn btn-ghost" href="#guia">Guía de pretemporada gratis</a>
     </div>
   </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
 </section>
+
+<div class="marquee"><div class="track"><div><span>Fuerza</span><span>Salto</span><span>Velocidad</span><span>Cambio de dirección</span><span>Resistencia</span><span>Basado en evidencia</span><span>Medido, no adivinado</span></div><div aria-hidden="true"><span>Fuerza</span><span>Salto</span><span>Velocidad</span><span>Cambio de dirección</span><span>Resistencia</span><span>Basado en evidencia</span><span>Medido, no adivinado</span></div></div></div>
 
 <!-- PARA QUIÉN -->
 <section id="para-quien">
@@ -154,6 +164,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <div class="card"><div class="tag">Básquet</div><h3>Jugadores y jugadoras</h3><p>Salto, aceleración, cambios de dirección y fuerza para aguantar la temporada. Es lo que hago todos los días en cancha.</p></div>
       <div class="card"><div class="tag">Otros deportes</div><h3>Deportistas que compiten</h3><p>Fútbol, vóley, rugby, tenis o lo que juegues: el plan sale de lo que te pide tu deporte, no de una planilla.</p></div>
       <div class="card"><div class="tag">Pretemporada</div><h3>Volvés a entrenar</h3><p>Arrancar de a poco, medir de dónde partís y llegar al primer partido sin cargarte de golpe.</p></div>
+    </div>
+    <div class="stats-sec">
+      <div class="stats">
+        <div class="stat"><b>+4</b><span>años con equipos y deportistas</span></div>
+        <div class="stat"><b>5</b><span>tests para medir de dónde partís</span></div>
+        <div class="stat"><b>2</b><span>equipos de básquet a mi cargo</span></div>
+        <div class="stat"><b>48 h</b><span>y tenés tu plan listo</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -318,5 +336,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 })();
 </script>
 <script src="assets/compra.js"></script>
+<script src="assets/fx.js"></script>
 </body>
 </html>
